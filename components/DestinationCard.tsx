@@ -8,7 +8,7 @@ type DestinationCardProps = {
 };
 
 export function DestinationCard({ destination, index = 0 }: DestinationCardProps) {
-  const tilt = index % 3 === 0 ? -1.5 : index % 3 === 1 ? 1.2 : -0.6;
+  const tilt = index % 3 === 0 ? -2.8 : index % 3 === 1 ? 2.4 : -1.6;
 
   return (
     <div className={`fade-up fade-up-delay-${Math.min(index + 1, 3)}`}>
