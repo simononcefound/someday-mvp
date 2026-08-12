@@ -28,9 +28,9 @@ export default async function DestinationPage({ params }: PageProps) {
       destinationName={destination.name}
       accent={destination.accent}
     >
-      <div className="px-5 pb-16 sm:px-8">
-        <section className="relative mx-auto max-w-6xl overflow-hidden">
-          <div className="relative aspect-[16/10] min-h-[280px] w-full sm:aspect-[21/9]">
+      <div className="pb-20">
+        <section className="relative w-full overflow-hidden">
+          <div className="relative min-h-[58vh] w-full sm:min-h-[52vh] sm:aspect-[21/9]">
             <Image
               src={destination.heroImage}
               alt={destination.name}
@@ -40,11 +40,11 @@ export default async function DestinationPage({ params }: PageProps) {
               className="object-cover"
             />
             <div className="hero-scrim absolute inset-0" />
-            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
+            <div className="absolute inset-x-0 bottom-0 px-4 pb-6 sm:px-8 sm:pb-8">
               <p className="mb-2 text-[11px] uppercase tracking-[0.22em] text-white/70">
                 Destination
               </p>
-              <h1 className="font-display text-4xl text-white sm:text-6xl">
+              <h1 className="font-display text-5xl leading-none text-white sm:text-6xl">
                 {destination.name}
               </h1>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
@@ -54,14 +54,14 @@ export default async function DestinationPage({ params }: PageProps) {
           </div>
         </section>
 
-        <section className="mx-auto mt-8 max-w-6xl space-y-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <section className="mx-auto mt-6 max-w-6xl space-y-7 px-4 sm:mt-8 sm:space-y-8 sm:px-8">
+          <div className="space-y-4">
             <div>
               <h2 className="font-display text-2xl sm:text-3xl">
                 Build the board
               </h2>
               <p className="mt-1 text-sm text-muted">
-                Start with vibe, then fill in experiences, food, and stays.
+                Start with vibe, then toss in experiences, food, and stays.
               </p>
             </div>
             <CategoryNav
@@ -70,12 +70,15 @@ export default async function DestinationPage({ params }: PageProps) {
             />
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {CATEGORIES.map((category) => (
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+            {CATEGORIES.map((category, index) => (
               <Link
                 key={category.id}
                 href={`/d/${destination.id}/${category.id}`}
-                className="group border border-line bg-background/50 p-5 transition hover:border-foreground/25"
+                className="group rounded-2xl border border-line bg-background/55 p-4 transition hover:-translate-y-0.5 hover:border-foreground/25 sm:p-5"
+                style={{
+                  transform: `rotate(${index % 2 === 0 ? -0.8 : 0.8}deg)`,
+                }}
               >
                 <p
                   className="text-[11px] uppercase tracking-[0.2em]"
@@ -83,10 +86,10 @@ export default async function DestinationPage({ params }: PageProps) {
                 >
                   {category.label}
                 </p>
-                <p className="mt-3 font-display text-xl leading-snug">
+                <p className="mt-2 font-display text-lg leading-snug sm:mt-3 sm:text-xl">
                   {category.blurb}
                 </p>
-                <p className="mt-4 text-sm text-muted transition group-hover:text-foreground">
+                <p className="mt-3 text-sm text-muted transition group-hover:text-foreground sm:mt-4">
                   Browse →
                 </p>
               </Link>

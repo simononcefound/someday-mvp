@@ -42,8 +42,8 @@ export default async function CategoryPage({ params }: PageProps) {
       destinationName={destination.name}
       accent={destination.accent}
     >
-      <div className="px-5 pb-16 sm:px-8">
-        <div className="mx-auto max-w-6xl space-y-8">
+      <div className="px-4 pb-20 sm:px-8">
+        <div className="mx-auto max-w-6xl space-y-7 sm:space-y-8">
           <div className="space-y-4">
             <CategoryNav
               destinationId={destination.id}
@@ -61,7 +61,7 @@ export default async function CategoryPage({ params }: PageProps) {
                 {meta.label}
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                {meta.blurb} Tap a star to pin it to your moodboard.
+                {meta.blurb} Tap the star — watch it flutter onto your pile.
               </p>
             </div>
           </div>

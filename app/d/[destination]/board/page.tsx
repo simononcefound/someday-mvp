@@ -25,8 +25,8 @@ export default async function BoardPage({ params }: PageProps) {
       destinationName={destination.name}
       accent={destination.accent}
     >
-      <div className="px-5 pb-16 sm:px-8">
-        <div className="mx-auto max-w-6xl space-y-8">
+      <div className="px-4 pb-20 sm:px-8">
+        <div className="mx-auto max-w-6xl space-y-7 sm:space-y-8">
           <CategoryNav
             destinationId={destination.id}
             active="board"
